@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Material UI Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/material-ui.css">
+  <link rel="stylesheet" href="css/material-icons.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1 class="app-title">Material UI Demo</h1>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Навигация -->
+    <nav class="nav-tabs">
+      <a href="#" class="nav-tab active">Компоненты</a>
+      <a href="#" class="nav-tab">Формы</a>
+      <a href="#" class="nav-tab">Таблицы</a>
+      <a href="#" class="nav-tab">Карточки</a>
+    </nav>
+
+    <!-- Кнопки -->
+    <div class="card">
+      <h2 class="card-title">Кнопки</h2>
+      <div class="btn-group">
+        <button class="btn btn-primary btn-icon">
+          <span class="material-icons md-18">save</span>
+          Сохранить
+        </button>
+        <button class="btn btn-secondary btn-icon">
+          <span class="material-icons md-18">cancel</span>
+          Отмена
+        </button>
+        <button class="btn btn-danger btn-icon">
+          <span class="material-icons md-18">delete</span>
+          Удалить
+        </button>
+      </div>
+    </div>
+
+    <!-- Поля ввода -->
+    <div class="card">
+      <h2 class="card-title">Поля ввода</h2>
+      <div class="config-grid">
+        <div class="input-group">
+          <label class="input-label">Текстовое поле</label>
+          <input type="text" class="input-field" placeholder="Введите текст">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Email</label>
+          <input type="email" class="input-field" placeholder="example@mail.com">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Пароль</label>
+          <input type="password" class="input-field" placeholder="••••••••">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Выпадающий список</label>
+          <select class="input-field custom-select">
+            <option value="">Выберите опцию</option>
+            <option value="1">Опция 1</option>
+            <option value="2">Опция 2</option>
+            <option value="3">Опция 3</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Статусы -->
+    <div class="card">
+      <h2 class="card-title">Статусы</h2>
+      <div class="flex" style="gap: 16px; flex-wrap: wrap;">
+        <span class="status-ok">Успешно</span>
+        <span class="status-warn">Предупреждение</span>
+        <span class="status-error">Ошибка</span>
+      </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div class="card">
+      <h2 class="card-title">Уведомления</h2>
+      <div class="alert alert-success">Успешное выполнение операции</div>
+      <div class="alert alert-error">Произошла ошибка при выполнении</div>
+      <div class="alert alert-info">Информационное сообщение</div>
+    </div>
+
+    <!-- Таблица -->
+    <div class="card">
+      <h2 class="card-title">Таблица данных</h2>
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Название</th>
+              <th>Статус</th>
+              <th>Дата</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Элемент 1</td>
+              <td><span class="status-ok">Активен</span></td>
+              <td>2024-01-15</td>
+              <td>
+                <button class="btn btn-danger btn-icon">
+                  <span class="material-icons md-18">delete</span>
+                  Удалить
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Элемент 2</td>
+              <td><span class="status-warn">Ожидание</span></td>
+              <td>2024-01-16</td>
+              <td>
+                <button class="btn btn-danger btn-icon">
+                  <span class="material-icons md-18">delete</span>
+                  Удалить
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Статус поллера -->
+    <div class="card">
+      <h2 class="card-title">Статус системы</h2>
+      <div class="flex" style="gap: 16px; align-items: center;">
+        <div class="status-indicator running">
+          <span class="material-icons">play_circle</span>
+          <span>Запущен</span>
+          <span class="timer-display">с 15:30 | Обработано: 5 | След. проверка через: 45с</span>
+        </div>
+        <div class="status-indicator stopped">
+          <span class="material-icons">stop_circle</span>
+          <span>Остановлен</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Демо кнопки для компонентов -->
+    <div class="card">
+      <h2 class="card-title">Интерактивные компоненты</h2>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="showModalDemo()">Показать модальное окно</button>
+        <button class="btn btn-secondary" onclick="showSnackbarDemo()">Показать уведомление</button>
+        <button class="btn btn-secondary" onclick="showProgressDemo()">Показать прогресс</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/material-ui.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    function showModalDemo() {
+      MaterialComponents.createModal(
+        'Демо модального окна',
+        '<p>Это пример модального окна с Material UI дизайном.</p>',
+        [
+          { text: 'Отмена', class: 'btn-secondary', onclick: 'this.closest(".modal-overlay").remove()' },
+          { text: 'Подтвердить', class: 'btn-primary', icon: 'check', onclick: 'alert("Подтверждено!"); this.closest(".modal-overlay").remove()' }
+        ]
+      );
+    }
+
+    function showSnackbarDemo() {
+      MaterialComponents.showSnackbar('Это демо уведомление!', 'success');
+    }
+
+    function showProgressDemo() {
+      const modal = MaterialComponents.createModal(
+        'Демо прогресса',
+        MaterialComponents.createProgressBar(75, 100, 'Загрузка данных'),
+        [{ text: 'Закрыть', class: 'btn-secondary', onclick: 'this.closest(".modal-overlay").remove()' }]
+      );
+    }
+  </script>
+</body>
+</html>

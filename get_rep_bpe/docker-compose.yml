@@ -1,0 +1,51 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  db:
+    image: postgres:17
+    restart: always
+    environment:
+      POSTGRES_DB: examdb_bpe
+      POSTGRES_USER: examuser
+      POSTGRES_PASSWORD: secretpassword
+    ports:
+      - "5436:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - examnet_bpe
+
+  app:
+    build: .
+    ports:
+      - "5444:5000"
+    environment:
+      FLASK_SECRET: your-secret-key-here
+      REMOTE_DATABASE_URL: postgresql+psycopg2://myuser:mypassword@10.20.8.242:5435/mydb
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: examuser
+      POSTGRES_PASSWORD: secretpassword
+      POSTGRES_DB: examdb_bpe
+      ALLOWED_SENDER: info@sdo-safety.ru
+      SUBJECT_KEYWORD: завершил сдачу экзамена
+      IMAP_HOST: imap.yandex.com
+      IMAP_PORT: 993
+      IMAP_USER: do@bpesdo.ru
+      IMAP_PASSWORD: 
+      IMAP_BOXES: INBOX,МУРМ.ТОРГОВЫЙ_ПОРТ, Протоколы_НАША_ПЛАТФОРМА, 
+      BASE_RESULTS_DIR: /app/Результаты
+      POLL_SECONDS: 60
+    depends_on:
+      - db
+    volumes:
+      - /mnt/freenas_results/Результаты (БПЭ-сдо.рф):/app/Результаты  # локальная папка для сохранения файлов
+    networks:
+      - examnet_bpe
+
+volumes:
+  postgres_data:
+
+networks:
+  examnet_bpe:
